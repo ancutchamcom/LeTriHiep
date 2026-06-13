@@ -24,9 +24,29 @@ def render():
         ("GDP gain (cao nhất)", f"{gr[0]:.3f}", "hy sinh bao trùm & môi trường"),
     ])
 
+    st.markdown("#### 7.4.2 — Đường biên Pareto 3D (f₁, f₂, f₃; màu = f₄ an ninh)")
+    f3d = go.Figure(go.Scatter3d(
+        x=r["GDP"], y=r["Gini"], z=r["CO2"], mode="markers",
+        marker=dict(color=r["Sec"], colorscale="Plasma", size=4, opacity=0.85,
+                    colorbar=dict(title="f₄ An ninh")),
+        hovertemplate="GDP=%{x:.3f}<br>Bất BĐ=%{y:.2f}<br>CO₂=%{z:.2f}<extra></extra>"))
+    f3d.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e6e6e6"),
+        height=560, margin=dict(l=0, r=0, t=10, b=0),
+        scene=dict(
+            xaxis=dict(title="f₁: GDP gain", backgroundcolor="#0e1117",
+                       gridcolor="#23262f", color="#e6e6e6"),
+            yaxis=dict(title="f₂: Bất bình đẳng", backgroundcolor="#0e1117",
+                       gridcolor="#23262f", color="#e6e6e6"),
+            zaxis=dict(title="f₃: Phát thải CO₂", backgroundcolor="#0e1117",
+                       gridcolor="#23262f", color="#e6e6e6")))
+    st.plotly_chart(f3d, use_container_width=True)
+    st.caption("Mỗi điểm là một nghiệm Pareto. Có thể xoay/zoom để quan sát đánh đổi giữa "
+               "tăng trưởng, bao trùm và môi trường; màu sắc thể hiện rủi ro an ninh dữ liệu.")
+
     c1, c2 = st.columns([1.2, 1])
     with c1:
-        st.markdown("#### 7.4.2 — Đường biên Pareto: Tăng trưởng vs Bao trùm")
+        st.markdown("##### Chiếu 2D: Tăng trưởng vs Bao trùm")
         f = fig([go.Scatter(x=r["GDP"], y=r["Gini"], mode="markers",
                             marker=dict(color=r["CO2"], colorscale="YlOrRd", size=7,
                                         colorbar=dict(title="CO₂")))],
